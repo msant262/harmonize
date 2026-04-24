@@ -257,15 +257,15 @@
     font-size: 15px !important;
   }
 
-  /* ===== Footer ===== */
-  [data-screen-label] > footer {
+  /* ===== Footer (desktop-only rules) ===== */
+  [data-screen-label] > footer:not([data-mobile-footer]) {
     padding: 40px 20px 24px !important;
   }
-  [data-screen-label] > footer > div[style*="grid-template-columns"] {
+  [data-screen-label] > footer:not([data-mobile-footer]) > div[style*="grid-template-columns"] {
     grid-template-columns: 1fr !important;
     gap: 32px !important;
   }
-  [data-screen-label] > footer > div:last-child {
+  [data-screen-label] > footer:not([data-mobile-footer]) > div:last-child {
     flex-direction: column !important;
     gap: 8px !important;
     text-align: center !important;

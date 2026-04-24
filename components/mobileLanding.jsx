@@ -573,23 +573,53 @@ function MobileCta() {
 // ---------- Mobile Footer ----------
 function MobileFooter() {
   return (
-    <footer style={{ background: 'var(--harm-brown-900)', color: 'var(--harm-brown-300)', padding: '40px 20px 28px' }}>
-      <img src="assets/logo-harmonize-cream.png" alt="Harmonize" style={{ height: 56, display: 'block', marginBottom: 14 }}/>
-      <p style={{ fontSize: 13, lineHeight: 1.65, margin: '0 0 14px', color: 'var(--harm-brown-300)' }}>
-        Alimentos artesanais produzidos em pequenos lotes em Jequié, Bahia.
-      </p>
-      <div style={{ fontFamily: 'var(--font-script)', fontSize: 20, marginBottom: 24, color: 'var(--harm-orange)' }}>
-        Arte em combinar melhores sabores.
+    <footer data-mobile-footer style={{ background: 'var(--harm-brown-900)', color: 'var(--harm-brown-300)', padding: '40px 20px 28px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, alignItems: 'start' }}>
+        <div>
+          <img src="assets/logo-harmonize-cream.png" alt="Harmonize" style={{ height: 48, display: 'block', marginBottom: 12 }}/>
+          <p style={{ fontSize: 12.5, lineHeight: 1.55, margin: '0 0 10px', color: 'var(--harm-brown-300)' }}>
+            Alimentos artesanais produzidos em pequenos lotes em Jequié, Bahia.
+          </p>
+          <div style={{ fontFamily: 'var(--font-script)', fontSize: 18, color: 'var(--harm-orange)', lineHeight: 1.2 }}>
+            Arte em combinar melhores sabores.
+          </div>
+        </div>
+        <div style={{ fontSize: 11.5, lineHeight: 1.7 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--harm-orange)', marginBottom: 10 }}>Contato</div>
+          <div style={{ wordBreak: 'break-word' }}>contato@<br/>harmonizeartesanais.com.br</div>
+          <div style={{ marginTop: 8 }}>@harmonize.artesanais</div>
+          <div style={{ marginTop: 8 }}>WhatsApp · resposta em 2h</div>
+        </div>
       </div>
-      <div style={{ fontSize: 12, lineHeight: 1.9, borderTop: '1px solid rgba(251,248,242,0.12)', paddingTop: 16 }}>
-        <div>contato@harmonizeartesanais.com.br</div>
-        <div>@harmonize.artesanais</div>
-        <div>WhatsApp · resposta em 2h</div>
-      </div>
-      <div style={{ fontSize: 11, color: 'var(--harm-brown-400)', marginTop: 20, paddingTop: 16, borderTop: '1px solid rgba(251,248,242,0.08)', textAlign: 'center' }}>
+      <div style={{ fontSize: 11, color: 'var(--harm-brown-400)', marginTop: 24, paddingTop: 16, borderTop: '1px solid rgba(251,248,242,0.12)', textAlign: 'center' }}>
         © 2026 Harmonize Alimentos Artesanais · Jequié · BA
       </div>
     </footer>
+  );
+}
+
+// ---------- Mobile Scroll-up ----------
+function MobileScrollUp() {
+  const [visible, setVisible] = useMS(false);
+  useME(() => {
+    const onScroll = () => setVisible((window.scrollY || document.documentElement.scrollTop || 0) > 400);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const goTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  return (
+    <button onClick={goTop} aria-label="Voltar ao topo" style={{
+      position: 'fixed', bottom: 80, right: 16, zIndex: 30,
+      background: 'var(--harm-brown-900)', color: 'var(--harm-off-white)',
+      width: 44, height: 44, borderRadius: '50%', border: 0, cursor: 'pointer',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      boxShadow: 'var(--shadow-md)',
+      opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none',
+      transform: visible ? 'translateY(0)' : 'translateY(12px)',
+      transition: 'all 240ms var(--ease-out)',
+    }}>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+    </button>
   );
 }
 
@@ -629,6 +659,7 @@ function MobileLanding({ palette = 'green', showStory = true, showProcess = true
       </main>
       <MobileFooter/>
       {showFloatingWhatsapp && <MobileStickyWhatsapp/>}
+      <MobileScrollUp/>
     </div>
   );
 }

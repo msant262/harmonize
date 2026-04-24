@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Harmonize — Landing Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles/colors_and_type.css">
+<link rel="stylesheet" href="styles/responsive.css">
+<style>
+  body { margin: 0; background: var(--bg); font-family: var(--font-body); }
+  * { box-sizing: border-box; }
+  .dc-artboard-label { font-family: var(--font-display); }
+
+  /* Kraft texture paper */
+  .harm-kraft-bg {
+    background-color: var(--harm-brown-100);
+    background-image: radial-gradient(ellipse at 20% 10%, rgba(122,88,56,0.06) 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 90%, rgba(122,88,56,0.08) 0%, transparent 50%);
+  }
+
+  a { transition: color 140ms var(--ease-out); }
+  button { font-family: var(--font-body); }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="components/shared.jsx"></script>
+<script type="text/babel" src="components/variationA.jsx"></script>
+<script type="text/babel" src="components/sections.jsx"></script>
+<script type="text/babel" src="components/variationBC.jsx"></script>
+<script type="text/babel" src="components/mobileLanding.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "palette": "green",
+  "background": "cream",
+  "cols": 3,
+  "heroVariant": "A-editorial",
+  "showStory": true,
+  "showProcess": true,
+  "showPairings": true,
+  "showTestimonials": false,
+  "showStockists": false,
+  "showFaq": true,
+  "showFloatingWhatsapp": true
+}/*EDITMODE-END*/;
+
+function LandingA({ palette, cols, showProcess, showPairings, showFaq, showStory, showFloatingWhatsapp }) {
+  return (
+    <div data-screen-label="A · Editorial Clean (final)" style={{ background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--fg)' }}>
+      <EditorialHeader palette={palette}/>
+      <main>
+        <PremiumHero/>
+        <FeatureStrip/>
+        <RusticCatalog cols={cols}/>
+        {showStory && <StorySection variant="A"/>}
+        {showProcess && <ProcessSection variant="C"/>}
+        {showPairings && <PairingsSection/>}
+        {showFaq && <FaqSection/>}
+        <ContactCta variant="A"/>
+      </main>
+      <SiteFooterShared/>
+      {showFloatingWhatsapp && <FloatingWhatsApp/>}
+      <ScrollUpButton/>
+    </div>
+  );
+}
+
+function LandingB({ cols, showProcess, showPairings, showFaq, showStory }) {
+  return (
+    <div data-screen-label="B · Rústico Aconchegante" style={{ background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--fg)' }}>
+      <RusticHeader/>
+      <main>
+        <RusticHero/>
+        <RusticCatalog cols={cols}/>
+        {showStory && <StorySection variant="B"/>}
+        {showProcess && <ProcessSection variant="B"/>}
+        {showPairings && <PairingsSection/>}
+        {showFaq && <FaqSection/>}
+        <ContactCta variant="B"/>
+      </main>
+      <SiteFooterShared/>
+    </div>
+  );
+}
+
+function LandingC({ cols, showProcess, showPairings, showFaq, showStory }) {
+  return (
+    <div data-screen-label="C · Moderno Premium" style={{ background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--fg)' }}>
+      <PremiumHeader/>
+      <main>
+        <PremiumHero/>
+        <PremiumCatalog cols={cols}/>
+        {showStory && <StorySection variant="C"/>}
+        {showProcess && <ProcessSection variant="C"/>}
+        {showPairings && <PairingsSection/>}
+        {showFaq && <FaqSection/>}
+        <ContactCta variant="C"/>
+      </main>
+      <SiteFooterShared/>
+    </div>
+  );
+}
+
+function TweaksUI({ tweaks, setTweak }) {
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Visual">
+        <TweakRadio label="Paleta dominante" value={tweaks.palette} onChange={v => setTweak('palette', v)} options={[{value:'green',label:'Verde'},{value:'orange',label:'Laranja'},{value:'berry',label:'Vinho'}]}/>
+        <TweakRadio label="Fundo (Var. A)" value={tweaks.background} onChange={v => setTweak('background', v)} options={[{value:'cream',label:'Creme'},{value:'kraft',label:'Kraft'}]}/>
+        <TweakRadio label="Grade produtos" value={String(tweaks.cols)} onChange={v => setTweak('cols', parseInt(v))} options={[{value:'3',label:'3 cols'},{value:'4',label:'4 cols'}]}/>
+      </TweakSection>
+      <TweakSection label="Seções">
+        <TweakToggle label="Nossa história" value={tweaks.showStory} onChange={v => setTweak('showStory', v)}/>
+        <TweakToggle label="Processo artesanal" value={tweaks.showProcess} onChange={v => setTweak('showProcess', v)}/>
+        <TweakToggle label="Harmonizações" value={tweaks.showPairings} onChange={v => setTweak('showPairings', v)}/>
+        <TweakToggle label="FAQ" value={tweaks.showFaq} onChange={v => setTweak('showFaq', v)}/>
+      </TweakSection>
+      <TweakSection label="Outros">
+        <TweakToggle label="WhatsApp flutuante" value={tweaks.showFloatingWhatsapp} onChange={v => setTweak('showFloatingWhatsapp', v)}/>
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+function useIsMobile(breakpoint = 900) {
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < breakpoint);
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < breakpoint);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [breakpoint]);
+  return isMobile;
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAKS);
+  const isMobile = useIsMobile(900);
+
+  // Apply kraft body background when selected
+  useEffect(() => {
+    document.body.style.background = tweaks.background === 'kraft' ? 'var(--harm-brown-100)' : 'var(--bg)';
+  }, [tweaks.background]);
+
+  const landing = (
+    <LandingA palette={tweaks.palette} cols={tweaks.cols} showStory={tweaks.showStory} showProcess={tweaks.showProcess} showPairings={tweaks.showPairings} showFaq={tweaks.showFaq} showFloatingWhatsapp={tweaks.showFloatingWhatsapp}/>
+  );
+
+  const mobile = (
+    <MobileLanding palette={tweaks.palette} showStory={tweaks.showStory} showProcess={tweaks.showProcess} showPairings={tweaks.showPairings} showFaq={tweaks.showFaq} showFloatingWhatsapp={tweaks.showFloatingWhatsapp}/>
+  );
+
+  return (
+    <>
+      {isMobile ? mobile : landing}
+      <TweaksUI tweaks={tweaks} setTweak={setTweak}/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

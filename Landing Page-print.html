@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Harmonize — Landing Page (Print)</title>
+<link rel="stylesheet" href="styles/colors_and_type.css">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--bg); font-family: var(--font-body); color: var(--fg); }
+  * { box-sizing: border-box; }
+
+  /* Force the page to render exactly at 1440px design width */
+  #print-root {
+    width: 1440px;
+    margin: 0 auto;
+    background: var(--bg);
+  }
+
+  /* Avoid hover/animation effects in print */
+  a { transition: none; }
+
+  @media print {
+    @page {
+      size: 1440px 2000px;
+      margin: 0;
+    }
+    html, body {
+      background: var(--bg) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    #print-root {
+      width: 1440px;
+      margin: 0;
+    }
+    /* Hide on-screen only widgets */
+    .no-print, [data-no-print], .harmonize-float-wa, .harmonize-scroll-up { display: none !important; }
+
+    /* Try to avoid splitting major sections across pages */
+    section, header, footer, .harm-section, .harm-hero, .harm-catalog, .harm-story, .harm-process, .harm-pairings, .harm-faq, .harm-cta, .harm-footer {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="print-root"></div>
+
+<!-- Load shared components (same as the live version) -->
+<script type="text/babel" src="components/shared.jsx"></script>
+<script type="text/babel" src="components/variationA.jsx"></script>
+<script type="text/babel" src="components/sections.jsx"></script>
+<script type="text/babel" src="components/variationBC.jsx"></script>
+
+<script type="text/babel">
+const { useEffect } = React;
+
+function PrintLanding() {
+  return (
+    <div style={{ background: 'var(--bg)', fontFamily: 'var(--font-body)', color: 'var(--fg)' }}>
+      <EditorialHeader palette="green"/>
+      <main>
+        <PremiumHero/>
+        <FeatureStrip/>
+        <RusticCatalog cols={3}/>
+        <StorySection variant="A"/>
+        <ProcessSection variant="C"/>
+        <PairingsSection/>
+        <FaqSection/>
+        <ContactCta variant="A"/>
+      </main>
+      <SiteFooterShared/>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('print-root')).render(<PrintLanding/>);
+
+// Auto-print after fonts + JSX + layout settle
+(async () => {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  // wait for images
+  const imgs = Array.from(document.images || []);
+  await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; })));
+  await new Promise(r => setTimeout(r, 600));
+  window.print();
+})();
+</script>
+</body>
+</html>

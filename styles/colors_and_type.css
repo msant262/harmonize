@@ -1,0 +1,287 @@
+/* =====================================================================
+   Harmonize — Alimentos Artesanais
+   Colors & Type foundation
+   ===================================================================== */
+
+/* Brand fonts:
+   - Official (from Harmonize_Logo.cdr): Century Gothic (sans) + TypoUpright BT (script).
+     These are commercial — we ship Google-Fonts substitutes tuned to match:
+   - Jost (Google) — geometric sans substitute for Century Gothic. Used for the
+     HARMONIZE wordmark and for body/UI.
+   - Allura (Google) — upright copperplate script substitute for TypoUpright BT.
+     Used for "Alimentos artesanais" and taglines.
+   - Cormorant Garamond (Google) — display editorial, rótulo-de-conserva feel.
+   Sora remains as a fallback body face.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Allura&family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+@font-face {
+  font-family: 'Sora';
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/Sora-VariableFont_wght.ttf') format('truetype-variations'),
+       url('../fonts/Sora-VariableFont_wght.ttf') format('truetype');
+}
+
+:root {
+  /* ---------------------------------------------------------------
+     CORE BRAND COLORS (sampled from the logotype)
+     Verde, Laranja, and warm neutrals. These are the hero colors.
+     --------------------------------------------------------------- */
+  --harm-green:        #00A651;   /* curva verde do logo (CMYK 100/0/100/0) */
+  --harm-green-deep:   #007F3E;   /* hover / pressed */
+  --harm-green-soft:   #D8EDD8;   /* backgrounds, subtle tints */
+  --harm-green-50:     #F0F8F1;
+
+  --harm-orange:       #F26522;   /* curva laranja do logo — secondary */
+  --harm-orange-deep:  #C94F14;   /* hover */
+  --harm-orange-soft:  #FCE4CB;   /* backgrounds */
+  --harm-orange-50:    #FEF6EC;
+
+  /* Warm browns — evoke caramelized fruit, wooden boards, kraft paper */
+  --harm-brown-900:    #2E1E12;   /* deepest — used for display text */
+  --harm-brown-800:    #3F2A1A;
+  --harm-brown-700:    #5C3D25;
+  --harm-brown-600:    #7A5838;   /* body-on-cream */
+  --harm-brown-500:    #9C7A55;
+  --harm-brown-400:    #B59877;
+  --harm-brown-300:    #D4BFA3;
+  --harm-brown-200:    #E8D9C2;
+  --harm-brown-100:    #F2E7D3;   /* kraft paper */
+  --harm-brown-50:     #FAF4E8;   /* cream / page background */
+
+  /* Pure b/w anchors */
+  --harm-black:        #151210;   /* warm off-black, used for the HARMONIZE logotype */
+  --harm-white:        #FFFFFF;
+  --harm-off-white:    #FBF8F2;   /* warmer cream — preferred page bg over pure white */
+
+  /* Accent — a deep wine/berry that complements verde+laranja and evokes
+     geleia de frutas vermelhas. Use sparingly for labels, promos, tags. */
+  --harm-berry:        #8C2B3A;
+  --harm-berry-deep:   #6A1E2B;
+  --harm-berry-soft:   #F3D9DE;
+
+  /* ---------------------------------------------------------------
+     SEMANTIC TOKENS
+     --------------------------------------------------------------- */
+  --bg:                var(--harm-off-white);
+  --bg-raised:         var(--harm-white);
+  --bg-inset:          var(--harm-brown-50);
+  --bg-kraft:          var(--harm-brown-100);
+
+  --fg:                var(--harm-brown-900);
+  --fg-muted:          var(--harm-brown-600);
+  --fg-subtle:         var(--harm-brown-500);
+  --fg-on-dark:        var(--harm-off-white);
+
+  --border:            rgba(46, 30, 18, 0.12);
+  --border-strong:     rgba(46, 30, 18, 0.22);
+  --divider:           rgba(46, 30, 18, 0.08);
+
+  --primary:           var(--harm-green);
+  --primary-hover:     var(--harm-green-deep);
+  --primary-fg:        var(--harm-white);
+
+  --secondary:         var(--harm-orange);
+  --secondary-hover:   var(--harm-orange-deep);
+  --secondary-fg:      var(--harm-white);
+
+  --accent:            var(--harm-berry);
+
+  --success:           var(--harm-green);
+  --warning:           var(--harm-orange);
+  --danger:            var(--harm-berry);
+
+  /* ---------------------------------------------------------------
+     TYPOGRAPHY — font families
+     --------------------------------------------------------------- */
+  --font-logotype:     'Jost', 'Century Gothic', 'Futura', 'Helvetica Neue', Arial, sans-serif;
+  --font-script:       'Allura', 'Pinyon Script', 'Brush Script MT', cursive;
+  --font-display:      'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body:         'Sora', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:         'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* Type scale — generous, editorial */
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-md:    18px;
+  --text-lg:    22px;
+  --text-xl:    28px;
+  --text-2xl:   36px;
+  --text-3xl:   48px;
+  --text-4xl:   64px;
+  --text-5xl:   84px;
+
+  --leading-tight:  1.12;
+  --leading-snug:   1.25;
+  --leading-normal: 1.5;
+  --leading-loose:  1.7;
+
+  --tracking-tight:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.08em;
+  --tracking-wider:   0.18em;   /* used for the HARMONIZE logotype */
+
+  /* ---------------------------------------------------------------
+     SPACING — 4px base
+     --------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---------------------------------------------------------------
+     RADII — softly rounded, never pill-ish except for badges
+     --------------------------------------------------------------- */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---------------------------------------------------------------
+     SHADOWS — soft, warm, low contrast. Jar-on-wood feel.
+     --------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(46, 30, 18, 0.06);
+  --shadow-sm: 0 2px 6px rgba(46, 30, 18, 0.08), 0 1px 2px rgba(46, 30, 18, 0.04);
+  --shadow-md: 0 6px 18px rgba(46, 30, 18, 0.10), 0 2px 4px rgba(46, 30, 18, 0.05);
+  --shadow-lg: 0 18px 40px rgba(46, 30, 18, 0.14), 0 4px 8px rgba(46, 30, 18, 0.06);
+  --shadow-inset: inset 0 1px 2px rgba(46, 30, 18, 0.06);
+
+  /* Focus ring — green, accessible */
+  --focus-ring: 0 0 0 3px rgba(30, 158, 90, 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-med: 240ms;
+  --dur-slow: 420ms;
+}
+
+/* =====================================================================
+   Semantic element styling — use these directly on plain HTML.
+   ===================================================================== */
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-4xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--harm-brown-900);
+  margin: 0 0 var(--space-4);
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  color: var(--harm-brown-900);
+  margin: 0 0 var(--space-4);
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+  color: var(--harm-brown-800);
+  margin: 0 0 var(--space-3);
+}
+
+h4, .h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--harm-brown-900);
+  letter-spacing: 0.01em;
+  margin: 0 0 var(--space-2);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--harm-orange-deep);
+}
+
+.tagline {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: var(--text-2xl);
+  color: var(--harm-brown-700);
+  line-height: 1;
+}
+
+.logotype {
+  font-family: var(--font-logotype);
+  font-weight: 300;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--harm-black);
+}
+
+p, .p {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-loose);
+  color: var(--fg);
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+
+.lede {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+small, .small {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+code, kbd, samp, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--harm-brown-100);
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  color: var(--harm-brown-800);
+}
+
+a {
+  color: var(--harm-green-deep);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--harm-orange-deep); }
